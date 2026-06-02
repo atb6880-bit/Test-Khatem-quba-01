@@ -1,0 +1,870 @@
+(() => {
+  const html = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>خاتم قباء — منصة ذكية لزوار مسجد قباء</title>
+<meta name="description" content="عرض تنفيذي فاخر لمشروع خاتم قباء — منصة ذكية مدعومة بالذكاء الاصطناعي لتحسين تجربة زوار مسجد قباء" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070b;
+    --panel: rgba(255,255,255,0.04);
+    --glass: rgba(255,255,255,0.04);
+    --glass-2: rgba(255,255,255,0.02);
+    --accent:#6ee7b7;
+    --accent-2:#6fb8ff;
+    --muted:rgba(255,255,255,0.55);
+    --glass-border: rgba(255,255,255,0.06);
+    --neon: rgba(111,184,255,0.12);
+    --danger: #ff6b6b;
+    --success: #6ee7b7;
+    --glass-blur: 14px;
+    --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    --glass-outline: 1px solid rgba(255,255,255,0.04);
+    --glass-highlight: rgba(255,255,255,0.02);
+    --glass-glow: 0 6px 40px rgba(111,184,255,0.06);
+    --glass-radius: 14px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(111,184,255,0.03), transparent 8%),
+      radial-gradient(900px 400px at 90% 90%, rgba(110,231,183,0.02), transparent 10%),
+      var(--bg);
+    font-family: "Tajawal", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#e9eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-y:scroll;
+    scroll-behavior:smooth;
+  }
+
+  /* Page layout */
+  .container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:28px;
+  }
+
+  /* Navbar */
+  .navbar{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(100% - 80px);
+    max-width:1300px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    z-index:1000;
+    pointer-events:auto;
+  }
+  .nav-left, .nav-right{display:flex;align-items:center;gap:14px;}
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 14px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter: blur(8px);
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow: var(--glass-glow);
+  }
+  .brand img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(111,184,255,0.06));}
+  .brand .title{font-weight:700;font-size:16px;letter-spacing:0.6px;}
+  .brand .sub{font-size:12px;color:var(--muted);margin-top:-2px;}
+
+  .nav-actions{display:flex;gap:10px;align-items:center;}
+  .btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    padding:8px 12px;
+    border-radius:10px;
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .28s cubic-bezier(.2,.9,.3,1);
+    backdrop-filter: blur(6px);
+  }
+  .btn:hover{transform:translateY(-4px); color:#fff; border-color:rgba(111,184,255,0.18); box-shadow:0 8px 30px rgba(111,184,255,0.06);}
+
+  .lang-select{display:flex;gap:8px;align-items:center;}
+  .lang-select select{
+    background:transparent;color:var(--muted);border:none;padding:6px 8px;border-radius:8px;outline:none;font-weight:600;
+  }
+
+  /* Hero */
+  .hero{
+    margin-top:110px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:stretch;
+  }
+  .hero-left{
+    padding:36px;
+    border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-left::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(600px 200px at 10% 20%, rgba(111,184,255,0.03), transparent 10%),
+                radial-gradient(400px 160px at 90% 80%, rgba(110,231,183,0.02), transparent 10%);
+    pointer-events:none;
+  }
+  .hero-title{
+    font-size:48px;
+    line-height:1;
+    font-weight:900;
+    letter-spacing:1px;
+    margin:6px 0 8px;
+    color:linear-gradient(90deg,#fff,#dbe9ff);
+    text-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  }
+  .hero-sub{
+    color:var(--muted);
+    font-size:16px;
+    margin-bottom:18px;
+    max-width:760px;
+  }
+  .hero-cta{display:flex;gap:12px;align-items:center;margin-top:18px;}
+  .cta-primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#021024;
+    padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 12px 40px rgba(111,184,255,0.12);
+    transition:transform .28s;
+  }
+  .cta-primary:hover{transform:translateY(-6px);}
+
+  .cta-ghost{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--muted);cursor:pointer;
+  }
+
+  /* Floating UI elements */
+  .floating-ui{
+    position:absolute;right:28px;top:28px;display:flex;flex-direction:column;gap:12px;z-index:5;
+  }
+  .ui-card{
+    width:220px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(8px);box-shadow:var(--glass-glow);
+  }
+  .ui-card h4{margin:0;font-size:13px;color:var(--muted);font-weight:700;}
+  .ui-card p{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+  /* Right column: mockups & loading */
+  .hero-right{
+    display:flex;flex-direction:column;gap:18px;align-items:stretch;
+  }
+  .splash{
+    height:260px;border-radius:16px;padding:18px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(8px);
+  }
+  .splash .logo{
+    display:flex;align-items:center;gap:12px;
+  }
+  .splash .logo img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(111,184,255,0.06));}
+  .splash h3{margin:8px 0 0;font-size:20px;}
+  .splash p{margin:6px 0 0;color:var(--muted);font-size:13px;}
+
+  /* Animated background grid */
+  .grid-bg{
+    position:absolute;inset:0;opacity:0.06;mix-blend-mode:screen;filter:blur(6px);pointer-events:none;
+    background-image: linear-gradient(transparent 95%, rgba(255,255,255,0.02) 95%), linear-gradient(90deg, transparent 95%, rgba(255,255,255,0.02) 95%);
+    background-size: 60px 60px, 60px 60px;
+    transform:translateZ(0);
+  }
+
+  /* Sections */
+  section{margin-top:36px;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(8px);}
+
+  h2.section-title{font-size:20px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:12px;}
+  p.lead{color:var(--muted);margin:6px 0 18px;}
+
+  /* Vision cards / timeline */
+  .vision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .vision-card{
+    padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);transition:transform .28s, box-shadow .28s;cursor:default;
+  }
+  .vision-card:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(2,6,23,0.6);}
+  .vision-card h3{margin:0;font-size:15px;}
+  .vision-card p{margin:8px 0 0;color:var(--muted);font-size:13px;}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px;}
+  .service{
+    padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);display:flex;gap:12px;align-items:flex-start;transition:transform .28s;
+  }
+  .service:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(2,6,23,0.6);}
+  .service .icon{
+    width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg, rgba(111,184,255,0.08), rgba(110,231,183,0.04));display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .service h4{margin:0;font-size:15px;}
+  .service p{margin:6px 0 0;color:var(--muted);font-size:13px;}
+
+  /* Simulations area */
+  .simulations{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start;margin-top:18px;}
+  .sim-left{display:flex;flex-direction:column;gap:14px;}
+  .sim-right{display:flex;flex-direction:column;gap:14px;}
+
+  /* Occupancy cards */
+  .occupancy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+  .occ-card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);position:relative;overflow:hidden;}
+  .occ-card h4{margin:0 0 8px;}
+  .progress-wrap{height:10px;background:rgba(255,255,255,0.02);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);}
+  .progress{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .8s cubic-bezier(.2,.9,.3,1);}
+  .occ-meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:13px;}
+
+  /* Heatmap canvas */
+  .heatmap{
+    height:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  }
+  .heatmap canvas{width:100%;height:100%;display:block;}
+
+  /* Chat simulation */
+  .chat{
+    height:320px;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,255,255,0.04);overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  }
+  .messages{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px;}
+  .msg{max-width:78%;padding:10px 12px;border-radius:12px;line-height:1.3;font-size:14px;}
+  .msg.user{align-self:flex-end;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);}
+  .msg.ai{align-self:flex-start;background:linear-gradient(90deg, rgba(111,184,255,0.06), rgba(110,231,183,0.03));color:#021024;border:1px solid rgba(111,184,255,0.08);}
+  .chat-input{display:flex;gap:8px;padding-top:8px;}
+  .chat-input input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;outline:none;}
+  .chat-input button{padding:10px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021024;font-weight:700;cursor:pointer;}
+
+  /* Map placeholder */
+  .map{
+    height:320px;border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04);position:relative;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  }
+  .map .placeholder{position:absolute;inset:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;}
+  .map img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;}
+
+  /* Mobile mockups */
+  .mockups{display:flex;gap:12px;align-items:center;justify-content:center;}
+  .phone{
+    width:140px;height:300px;border-radius:28px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);display:flex;flex-direction:column;overflow:hidden;
+  }
+  .phone .screen{flex:1;border-radius:14px;background:#020617;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;}
+  .phone .screen .mini{height:8px;background:rgba(255,255,255,0.02);border-radius:6px;}
+
+  /* Dashboard */
+  .dashboard{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start;}
+  .dash-main{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+  .kpi-grid{display:flex;gap:12px;align-items:stretch;}
+  .kpi{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);text-align:center;}
+  .kpi h3{margin:0;font-size:18px;}
+  .kpi p{margin:6px 0 0;color:var(--muted);font-size:13px;}
+
+  /* Footer */
+  footer{margin-top:28px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.03);}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr;}
+    .simulations{grid-template-columns:1fr;}
+    .dashboard{grid-template-columns:1fr;}
+    .navbar{left:12px;transform:none;width:calc(100% - 24px);}
+  }
+
+  /* Cinematic transitions */
+  .fade-in{opacity:0;transform:translateY(8px);animation:fadeIn .9s forwards;}
+  @keyframes fadeIn{to{opacity:1;transform:none;}}
+
+  /* subtle floating animation */
+  .float{animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+  /* small helper */
+  .muted{color:var(--muted);font-size:13px;}
+  .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:700;color:var(--muted);}
+
+  /* glowing focus */
+  .focus-glow:focus{outline:none;box-shadow:0 8px 40px rgba(111,184,255,0.06);border-color:rgba(111,184,255,0.12);}
+</style>
+</head>
+<body>
+  <!--
+    ملاحظة مهمة:
+    - استبدل ملفات الصور التالية بالصور التي أرسلتها:
+      * logo-white.png  -> شعار مسجد قباء (نسخة بيضاء شفافة)
+      * hero-panorama.jpg -> صورة بانورامية للمسجد (للهيرو)
+      * map-zones-1.png  -> خريطة تشغيلية 1
+      * map-zones-2.png  -> خريطة تشغيلية 2
+    - ضع هذه الملفات في نفس مجلد ملف الـ HTML عند رفعه إلى GitHub.
+  -->
+
+  <!-- NAVBAR -->
+  <div class="navbar fade-in">
+    <div class="nav-left">
+      <div class="brand">
+        <!-- استبدل logo-white.png بشعارك الأبيض الشفاف -->
+        <img src="logo-white.png" alt="شعار مسجد قباء" id="brandLogo" onerror="this.style.display='none'">
+        <div>
+          <div class="title" id="brandName">خاتم قباء</div>
+          <div class="sub muted" id="brandTag">منصة ذكية لزوار مسجد قباء</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-actions">
+        <div class="pill muted" id="statusIndicator">حالة النظام: <strong style="margin-inline-start:8px;color:var(--accent)">متصل</strong></div>
+        <div class="lang-select">
+          <select id="langSelect" aria-label="اختيار اللغة">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+            <option value="tr">Türkçe</option>
+            <option value="fr">Français</option>
+            <option value="id">Bahasa</option>
+          </select>
+        </div>
+        <button class="btn" id="toggleDir" title="تبديل اتجاه النص">RTL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left fade-in">
+        <div class="grid-bg"></div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(111,184,255,0.08);">
+                <!-- small emblem -->
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M12 2C10.343 2 9 3.343 9 5v2H7a1 1 0 0 0-1 1v3h12V8a1 1 0 0 0-1-1h-2V5c0-1.657-1.343-3-3-3z" fill="#021024" opacity="0.95"/>
+                  <path d="M5 14v4a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-4H5z" fill="#021024" opacity="0.9"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:13px;color:var(--muted);font-weight:700" id="heroLabel">منصة تنفيذية</div>
+                <h1 class="hero-title" id="heroTitle">خاتم قباء</h1>
+                <div class="hero-sub" id="heroDesc">منصة ذكية مدعومة بالذكاء الاصطناعي لتحسين تجربة زوار مسجد قباء</div>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <button class="cta-primary" id="demoBtn">عرض تجريبي</button>
+              <button class="cta-ghost" id="learnBtn">عرض الرؤية والأهداف</button>
+            </div>
+          </div>
+
+          <!-- cinematic counters -->
+          <div style="width:220px;display:flex;flex-direction:column;gap:12px;">
+            <div class="ui-card float">
+              <h4 id="liveVisitors">الزوار الآن: 1,248</h4>
+              <p class="muted">تحديث حي لمحاكاة البيانات التشغيلية</p>
+            </div>
+            <div class="ui-card float" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <h4 id="occupancyRate">معدل الامتلاء: 68%</h4>
+                <p class="muted">إجمالي الساحات والمساجد</p>
+              </div>
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#021024;font-weight:800;">
+                AI
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- floating UI elements (visual) -->
+        <div class="floating-ui">
+          <div class="ui-card">
+            <h4 id="nextPrayer">الوقت المتبقي لصلاة العصر</h4>
+            <p id="prayerCountdown" class="muted">00:42:18</p>
+          </div>
+          <div class="ui-card">
+            <h4 id="alertsTitle">تنبيهات</h4>
+            <p id="alertsList" class="muted">لا توجد تنبيهات حرجة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right fade-in">
+        <div class="splash">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="logo">
+              <img src="logo-white.png" alt="شعار" onerror="this.style.display='none'">
+              <div>
+                <div style="font-weight:800;font-size:16px;">خاتم قباء</div>
+                <div class="muted" style="font-size:12px;">Smart Visitor Experience</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="muted" style="font-size:12px;">نسخة العرض</div>
+              <div class="pill">Executive Preview</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:14px;align-items:center;">
+            <div style="flex:1">
+              <h3 id="splashTitle">محاكاة تشغيلية مستقبلية</h3>
+              <p class="muted" id="splashDesc">تصميم واجهات تحكم ذكية، خرائط تفاعلية، وإدارة حشود مدعومة بالذكاء الاصطناعي.</p>
+            </div>
+            <div style="width:120px;height:120px;border-radius:12px;background:linear-gradient(135deg, rgba(111,184,255,0.06), rgba(110,231,183,0.03));display:flex;align-items:center;justify-content:center;">
+              <div style="text-align:center">
+                <div style="font-weight:800;font-size:20px;color:var(--accent)">2030</div>
+                <div class="muted" style="font-size:12px">رؤية</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- cinematic background image (replace with hero-panorama.jpg) -->
+          <div style="position:absolute;inset:0;opacity:0.06;mix-blend-mode:screen;pointer-events:none;">
+            <img src="hero-panorama.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(0.6);">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+          <div class="splash" style="flex:1;height:120px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 6px 20px rgba(111,184,255,0.08)"></div>
+              <div style="font-weight:700">غرفة التحكم الذكية</div>
+            </div>
+            <div class="muted" style="margin-top:8px">لوحة تشغيلية مركزية لمراقبة الأداء والبلاغات</div>
+          </div>
+
+          <div class="splash" style="width:220px;height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+            <div style="font-weight:800;font-size:20px;color:var(--accent)">AI</div>
+            <div class="muted" style="font-size:12px;margin-top:6px">مساعد ذكي متعدد اللغات</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISION & GOALS -->
+    <section id="vision" class="fade-in">
+      <h2 class="section-title">الرؤية والأهداف</h2>
+      <p class="lead">أهداف تنفيذية لتحويل تجربة زوار مسجد قباء إلى تجربة ذكية، آمنة، وسلسة تتماشى مع مستهدفات رؤية السعودية 2030.</p>
+
+      <div class="vision-grid">
+        <div class="vision-card">
+          <h3>تحسين تجربة الزائر</h3>
+          <p class="muted">تجربة شخصية ذكية قبل الوصول وخلال الزيارة وبعدها، مع توصيات وخدمات مخصصة.</p>
+        </div>
+        <div class="vision-card">
+          <h3>تسهيل الوصول للخدمات</h3>
+          <p class="muted">خرائط ذكية، توجيه صوتي ومرئي، وإشعارات فورية للخدمات الأساسية.</p>
+        </div>
+        <div class="vision-card">
+          <h3>دعم إدارة الحشود</h3>
+          <p class="muted">تحليلات كثافة، تنبؤات تدفق الزوار، وتوجيه ديناميكي لتقليل الازدحام.</p>
+        </div>
+        <div class="vision-card">
+          <h3>الإرشاد الذكي داخل المنطقة</h3>
+          <p class="muted">توجيه خطوة بخطوة داخل الساحات والمداخل باستخدام AR وخرائط دقيقة.</p>
+        </div>
+        <div class="vision-card">
+          <h3>معلومات تاريخية وسياحية</h3>
+          <p class="muted">محتوى متعدد اللغات عن معالم المدينة وتاريخ مسجد قباء.</p>
+        </div>
+        <div class="vision-card">
+          <h3>دعم الحالات الطارئة</h3>
+          <p class="muted">تكامل فوري مع غرف التحكم، توجيه الفرق الميدانية، وإشعارات السلامة.</p>
+        </div>
+        <div class="vision-card">
+          <h3>تعزيز التشغيل الذكي</h3>
+          <p class="muted">أتمتة العمليات، صيانة تنبؤية، وإدارة موارد فعالة.</p>
+        </div>
+        <div class="vision-card">
+          <h3>دعم رؤية السعودية 2030</h3>
+          <p class="muted">مبادرات رقمية مستدامة تعزز السياحة الدينية والتحول الرقمي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="fade-in">
+      <h2 class="section-title">محتويات وخدمات التطبيق</h2>
+      <p class="lead">مجموعة خدمات متكاملة مدعومة بالذكاء الاصطناعي لتلبية احتياجات الزوار والإدارة.</p>
+
+      <div class="services">
+        <!-- Repeat for each service -->
+        <div class="service">
+          <div class="icon">
+            <!-- AI chat icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 3 3 6.58 3 11c0 1.9.78 3.64 2.06 4.98L5 21l5.2-1.6C11.06 19.6 11.52 19.6 12 19.6c5 0 9-3.58 9-8.6S17 3 12 3z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc1">المساعد الذكي AI Chat</h4>
+            <p class="muted">دردشة ذكية متعددة اللغات للإجابة عن الاستفسارات، التوجيه، والتعامل مع البلاغات.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc2">الإرشاد الذكي</h4>
+            <p class="muted">توجيه ذكي داخل المنطقة مع مسارات مخصصة للزوار وذوي الاحتياجات الخاصة.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc3">الخرائط الذكية</h4>
+            <p class="muted">خرائط تفاعلية بمستوى تشغيلي، نقاط خدمات مضيئة، وتجربة توجيه ذكية.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc4">تحديد مواقع الخدمات</h4>
+            <p class="muted">دورات المياه، المواقف، مكاتب الاستعلامات، ونقاط الإسعاف.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v2H4zM4 10h16v2H4zM4 16h10v2H4z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc5">إدارة الحشود</h4>
+            <p class="muted">مؤشرات كثافة، تنبيهات ازدحام، وتوجيه ديناميكي لتوزيع التدفق.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc6">البلاغات والحالات الطارئة</h4>
+            <p class="muted">نظام بلاغات فوري متكامل مع غرفة التحكم وإشعارات ميدانية.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="#021024" stroke-width="1.2" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc7">التعرف على المعالم بالكاميرا</h4>
+            <p class="muted">ميزة رؤية حاسوبية للتعرف على المعالم وتقديم معلومات تاريخية وسياحية.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" fill="#021024" opacity="0.9"/></svg>
+          </div>
+          <div>
+            <h4 id="svc8">دعم جميع اللغات</h4>
+            <p class="muted">واجهة متعددة اللغات مع ترجمة ديناميكية ومحتوى محلي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATIONS -->
+    <section id="simulations" class="fade-in">
+      <h2 class="section-title">محاكاة ذكية للخدمات</h2>
+      <p class="lead">نماذج تفاعلية تعرض كيف سيعمل النظام في سيناريوهات تشغيلية حقيقية.</p>
+
+      <div class="simulations">
+        <div class="sim-left">
+          <!-- Occupancy simulation -->
+          <div>
+            <h3 style="margin:0 0 8px">محاكاة نسبة الامتلاء</h3>
+            <div class="occupancy-grid">
+              <div class="occ-card">
+                <h4>مسجد الرجال</h4>
+                <div class="progress-wrap" aria-hidden><div class="progress" id="p-mens" style="width:0%"></div></div>
+                <div class="occ-meta"><span id="p-mens-val">0%</span><span class="muted">سعة 1200</span></div>
+              </div>
+
+              <div class="occ-card">
+                <h4>مسجد النساء</h4>
+                <div class="progress-wrap"><div class="progress" id="p-womens" style="width:0%"></div></div>
+                <div class="occ-meta"><span id="p-womens-val">0%</span><span class="muted">سعة 600</span></div>
+              </div>
+
+              <div class="occ-card">
+                <h4>الساحات الغربية للرجال</h4>
+                <div class="progress-wrap"><div class="progress" id="p-west" style="width:0%"></div></div>
+                <div class="occ-meta"><span id="p-west-val">0%</span><span class="muted">سعة 800</span></div>
+              </div>
+
+              <div class="occ-card">
+                <h4>الساحات الشرقية للرجال</h4>
+                <div class="progress-wrap"><div class="progress" id="p-east" style="width:0%"></div></div>
+                <div class="occ-meta"><span id="p-east-val">0%</span><span class="muted">سعة 700</span></div>
+              </div>
+
+              <div class="occ-card">
+                <h4>الساحات الشمالية للنساء</h4>
+                <div class="progress-wrap"><div class="progress" id="p-north-w" style="width:0%"></div></div>
+                <div class="occ-meta"><span id="p-north-w-val">0%</span><span class="muted">سعة 400</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Heatmap -->
+          <div style="margin-top:12px;">
+            <h3 style="margin:0 0 8px">Heatmap & Live Dashboard</h3>
+            <div class="heatmap">
+              <canvas id="heatmapCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-right">
+          <!-- Chat emergency simulation -->
+          <div>
+            <h3 style="margin:0 0 8px">محاكاة المحادثة الذكية للطوارئ</h3>
+            <div class="chat" id="chatBox">
+              <div class="messages" id="messages">
+                <!-- messages injected by JS -->
+              </div>
+              <div class="chat-input">
+                <input id="chatInput" placeholder="اكتب رسالة تجريبية..." aria-label="محادثة الطوارئ">
+                <button id="sendChat">إرسال</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tourist guidance simulation -->
+          <div>
+            <h3 style="margin:0 0 8px">محاكاة الإرشاد السياحي</h3>
+            <div class="map" id="tourMap">
+              <!-- Replace with actual map images later -->
+              <div class="placeholder" id="mapPlaceholder">خريطة تفاعلية مستقبلية — استبدل بالخريطة التشغيلية</div>
+              <img src="map-zones-1.png" alt="خريطة المناطق" style="display:none" id="mapImg" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART MAP (placeholder for later image) -->
+    <section id="smartmap" class="fade-in">
+      <h2 class="section-title">الخريطة الذكية</h2>
+      <p class="lead">سيتم تحويل صور الخريطة التشغيلية إلى خريطة تفاعلية مستقبلية مع نقاط مضيئة وتجربة توجيه ذكية.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="map">
+          <img src="map-zones-1.png" alt="خريطة 1" onerror="this.style.display='none'">
+          <div class="placeholder" style="display:none">خريطة 1</div>
+        </div>
+        <div class="map">
+          <img src="map-zones-2.png" alt="خريطة 2" onerror="this.style.display='none'">
+          <div class="placeholder" style="display:none">خريطة 2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE MOCKUPS -->
+    <section id="mockups" class="fade-in">
+      <h2 class="section-title">واجهات التطبيق (Mockups)</h2>
+      <p class="lead">نماذج تطبيق جوال تعرض الشات، الخريطة، نسبة الامتلاء، والبلاغات.</p>
+
+      <div class="mockups">
+        <div class="phone">
+          <div class="screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-weight:800">خاتم قباء</div>
+              <div class="pill">AI</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+              <div style="width:80%;height:120px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#021024;font-weight:800;">شاشة الشات</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div class="mini" style="flex:1"></div>
+              <div class="mini" style="width:40%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-weight:800">خريطة</div>
+              <div class="pill">Nav</div>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+              <div style="width:80%;height:160px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);">خريطة تفاعلية</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div class="mini" style="flex:1"></div>
+              <div class="mini" style="width:40%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-weight:800">نسبة الامتلاء</div>
+              <div class="pill">Live</div>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+              <div style="width:80%;height:160px;border-radius:12px;background:linear-gradient(90deg, rgba(111,184,255,0.06), rgba(110,231,183,0.03));display:flex;align-items:center;justify-content:center;color:#021024;font-weight:800;">68%</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div class="mini" style="flex:1"></div>
+              <div class="mini" style="width:40%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONAL DASHBOARD -->
+    <section id="dashboard" class="fade-in">
+      <h2 class="section-title">لوحة التحكم التشغيلية</h2>
+      <p class="lead">لوحة تشغيلية مركزية تعرض مؤشرات الأداء، البلاغات، وتحليلات الحشود في واجهة واحدة.</p>
+
+      <div class="dashboard">
+        <div class="dash-main">
+          <div class="kpi-grid" style="margin-bottom:12px;">
+            <div class="kpi">
+              <h3 id="kpiVisitors">1,248</h3>
+              <p class="muted">الزوار الآن</p>
+            </div>
+            <div class="kpi">
+              <h3 id="kpiAlerts">2</h3>
+              <p class="muted">بلاغات نشطة</p>
+            </div>
+            <div class="kpi">
+              <h3 id="kpiOccupancy">68%</h3>
+              <p class="muted">معدل الامتلاء</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;">
+            <div style="flex:1;">
+              <canvas id="visitorsChart" height="140" style="width:100%;background:transparent;border-radius:8px;"></canvas>
+            </div>
+            <div style="width:220px;">
+              <div style="padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);">
+                <h4 style="margin:0 0 8px">التنبيهات</h4>
+                <div id="alertsPanel" class="muted">لا توجد تنبيهات حرجة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));">
+          <h4 style="margin:0 0 8px">خريطة الحالة</h4>
+          <div style="height:220px;border-radius:10px;overflow:hidden;">
+            <canvas id="miniMap" width="320" height="220" style="width:100%;height:100%;display:block;"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="fade-in">
+      <h2 class="section-title">الأثر المتوقع</h2>
+      <p class="lead">نتائج متوقعة من تطبيق خاتم قباء على مستوى التشغيل، السلامة، وتجربة الزائر.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;">
+        <div class="vision-card"><h3>تحسين جودة تجربة الزائر</h3><p class="muted">تجربة أكثر سلاسة وراحة للزوار.</p></div>
+        <div class="vision-card"><h3>تقليل الازدحام</h3><p class="muted">توجيه ديناميكي وتوزيع أفضل للتدفق.</p></div>
+        <div class="vision-card"><h3>رفع كفاءة التشغيل</h3><p class="muted">أتمتة وقرارات مدعومة بالبيانات.</p></div>
+        <div class="vision-card"><h3>دعم السلامة</h3><p class="muted">استجابة أسرع للحالات الطارئة.</p></div>
+        <div class="vision-card"><h3>تعزيز التجربة الإيمانية</h3><p class="muted">محتوى إرشادي وتاريخي يعزز التجربة الروحية.</p></div>
+        <div class="vision-card"><h3>دعم التحول الرقمي</h3><p class="muted">مبادرات مستدامة ومتكاملة مع رؤية 2030.</p></div>
+      </div>
+    </section>
+
+    <footer class="fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong>خاتم قباء</strong> — عرض تنفيذي ومحاكاة مستقبلية.
+        </div>
+        <div class="muted">تم تصميم العرض لعرض الفكرة على التنفيذيين والإدارة العليا — ليس نظامًا حقيقيًا.</div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+/* ===========================
+   Translation strings (dynamic)
+   =========================== */
+const translations = {
+  ar: {
+    heroTitle: "خاتم قباء",
+    heroDesc: "منصة ذكية مدعومة بالذكاء الاصطناعي لتحسين تجربة زوار مسجد قباء",
+    demoBtn: "عرض تجريبي",
+    learnBtn: "عرض الرؤية والأهداف",
+    nextPrayer: "الوقت المتبقي لصلاة العصر",
+    alertsTitle: "تنبيهات",
+    statusConnected: "متصل",
+    visionTitle: "الرؤية والأهداف",
+    servicesTitle: "محتويات وخدمات التطبيق",
+    simulationsTitle: "محاكاة ذكية للخدمات",
+    mapPlaceholder: "خريطة تفاعلية مستقبلية — استبدل بالخريطة التشغيلية",
+    footerNote: "تم تصميم العرض لعرض الفكرة على التنفيذيين والإدارة العليا — ليس نظامًا حقيقيًا."
+  },
+  en: {
+    heroTitle: "Khatam Quba",
+    heroDesc: "AI-powered smart platform to enhance visitors' experience at Quba Mosque",
+    demoBtn: "Live Demo",
+    learnBtn: "Vision & Goals",
+    nextPrayer: "Time to Asr",
+    alertsTitle: "Alerts",
+    statusConnected: "Connected",
+    visionTitle: "Vision & Objectives",
+    servicesTitle: "App Contents & Services",
+    simulationsTitle: "Intelligent Simulations",
+    mapPlaceholder: "Futuristic interactive map — replace with operational map",
+    footerNote: "Executive preview and visual simulation — not a real system."
+  },
+  ur: {
+    heroTitle: "خاتم قباء",
+    heroDesc: "قبا مسجد کے زائرین کے تجربے کو بہتر بنانے کے لیے AI سے چلنے والا اسمارٹ پلیٹ فارم",
+    demoBtn: "ڈیمو",
+    learnBtn: "مقاصد",
+    nextPrayer: "نماز عصر تک وقت",
+    alertsTitle: "اطلاعات",
+    statusConnected: "متصل",
+    visionTitle: "نظریہ اور اہداف",
+    servicesTitle: "ایپ خدمات",
+    simulationsTitle: "ذہین سیمولیشنز",
+    mapPlaceholder: "فیوچرِسٹک انٹرایکٹو نقشہ — آپریشنی نقشہ سے بدلیں",
+    footerNote: "انتظامی پیشکش اور بصری سیمولیشن — حقیقی نظام نہیں۔"
+  },
+  tr: {
+    heroTitle: "Khatam Quba",
+    heroDesc: "Kuba Camii ziyaretçi deneyimini geliştiren yapay zeka destekli akıllı platform",
+    demoBtn: "Canlı Demo",
+    learnBtn: "Vizyon & Hدف...
+  `;
+  const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'khatam-quba.html';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 1500);
+})();
